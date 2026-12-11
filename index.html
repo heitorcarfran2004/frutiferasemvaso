@@ -1,0 +1,1042 @@
+<!doctype html>
+<!-- LP "Pomar no Vaso: +30 Frutíferas que Dão Fruto em Vaso" (slug pomar-no-vaso). PT-BR, mobile primeiro, Meta Ads.
+     Montada em 11/12/2026 pelo Webdesigner a partir da LP no ar dos Pergolados (funis/pergolados-madeira, arqvivapergolados.vercel.app):
+     mesmo esqueleto técnico (preço num lugar só, botões com UTMs, back redirect para /promo com o seletor pay.wiapy.com, repasse de UTMs
+     da UTMify), paleta trocada pela do entregável (verde-folha #145A30 + laranja-coral #E5502F).
+     Copy: estudo de público equipe/publico/pomar-no-vaso/ESTUDO.md (seções 4, 5, 11 e 12) + base de copy entregaveis/pomar-no-vaso/copy.
+     Ordem: faixa > hero (3 páginas reais da jabuticaba) > prévia (2 carrosséis) > pra você que (personas) > dúvidas (respondidas com
+     a jabuticaba real) > dá fruto em vaso (vídeo + mecanismo + comentários reais) > antes e depois > benefícios > faixa de CTA >
+     como funciona > o que você recebe (lista das 30) > bônus > planos > garantia > FAQ > preço final.
+     Imagens: páginas REAIS do PDF (img/paginas, img/carrossel), antes/depois e vídeo do Flow (img/antes-depois, img/video),
+     avatar validada (img/fotos), capas dos bônus do ChatGPT (img/bonus). Regerar: python _geracao/imagens.py
+     Remontar este arquivo: node _geracao/montar.cjs (NUNCA editar o index.html direto). -->
+<html lang="pt-BR">
+<head>
+<!-- TROCAR-CASHFLOW: o script de rastreio da Cashflow vem aqui no topo, quando a oferta for criada lá (o pixel da Meta vai por ele, regra da casa).
+     Modelo (pergolados): <script src="https://cashflow.mentoriaprocesso.com/t/p.js?w=<workspace>&o=<oferta>" data-offer="<oferta>" data-nowprocket data-no-minify="1" data-no-optimize="1" data-cfasync="false" async></script> -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     O QUE MUDAR (tudo aqui em cima, num lugar só)
+       1. PREÇOS      -> window.PRECO (básico) e window.PRECO_COMPLETO (completo)
+       2. CHECKOUTS   -> window.CHECKOUT_BASICO e window.CHECKOUT_COMPLETO (hoje placeholders: o botão mostra um aviso até virar link https)
+       3. PIXEL META  -> window.PIXEL_META_ID (vazio de propósito: o pixel vai pela Cashflow; ligar aqui dobra a conversão)
+       4. UTMIFY      -> window.UTMIFY_ID (vazio: só o repasse de UTMs)
+       5. SAÍDA       -> window.LINK_SAIDA (back redirect) vai para /promo; o checkout da promo fica no topo do promo.html
+       6. FAIXA       -> o texto de urgência do topo (procure "faixa-topo" no corpo.html)
+     ============================================================ -->
+<script>
+  window.PRECO = '17,90';
+  window.PRECO_COMPLETO = '27,90';
+  window.CHECKOUT_BASICO = 'CHECKOUT_BASICO';       // plano básico R$ 17,90  -> trocar pelo link https://pay.wiapy.com/...
+  window.CHECKOUT_COMPLETO = 'CHECKOUT_COMPLETO';   // plano completo R$ 27,90 -> trocar pelo link https://pay.wiapy.com/...
+  window.PIXEL_META_ID = '';
+  window.UTMIFY_ID = '';
+  window.LINK_SAIDA = '/promo';
+</script>
+
+<!-- Pixel da Meta (só liga se tiver ID aqui; o padrão da casa é pela Cashflow) -->
+<script>
+  if (window.PIXEL_META_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.PIXEL_META_ID);
+    fbq('track', 'PageView');
+  }
+</script>
+<!-- UTMify: o pixel só liga com ID; o repasse de UTMs liga sempre -->
+<script>
+  if (window.UTMIFY_ID) {
+    window.pixelId = window.UTMIFY_ID;
+    var a = document.createElement('script'); a.async = true; a.defer = true;
+    a.src = 'https://cdn.utmify.com.br/scripts/pixel/pixel.js'; document.head.appendChild(a);
+  }
+  var u = document.createElement('script'); u.async = true; u.defer = true;
+  u.src = 'https://cdn.utmify.com.br/scripts/utms/latest.js';
+  u.setAttribute('data-utmify-prevent-xcod-sck', ''); u.setAttribute('data-utmify-prevent-subids', '');
+  document.head.appendChild(u);
+</script>
+
+<title>+30 Frutíferas que Dão Fruto em Vaso · Pomar no Vaso</title>
+<meta name="description" content="30 frutíferas que dão fruto em vaso: jabuticaba, limão, acerola, amora, pitanga, mirtilo e mais. Cada fruta em 3 páginas: a muda e o vaso certos, o plantio com o calendário do ano e o que fazer se o pé der sinal de problema.">
+<meta name="theme-color" content="#145A30">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="+30 Frutíferas que Dão Fruto em Vaso">
+<meta property="og:description" content="Jabuticaba, limão, acerola, amora e mais: a muda certa, o vaso de quantos litros e o que fazer em cada mês.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%23145A30%22/%3E%3Cpath d=%22M18 36h28l-4 18H22z%22 fill=%22%23E5502F%22/%3E%3Ccircle cx=%2226%22 cy=%2222%22 r=%225%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2238%22 cy=%2220%22 r=%225%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2232%22 cy=%2230%22 r=%225%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="img/carrossel/01-p1.webp">
+
+<!-- back redirect + botões de compra -->
+<script>
+  window.__indoParaCheckout = false;
+  (function () {
+    if (!window.LINK_SAIDA) return;
+    var url = window.LINK_SAIDA.trim() + (window.LINK_SAIDA.indexOf('?') > 0 ? '&' : '?') + document.location.search.replace('?', '');
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+    window.addEventListener('popstate', function () {
+      if (window.__indoParaCheckout) return;
+      setTimeout(function () { location.href = url; }, 1);
+    });
+  })();
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-preco]').forEach(function (el) { el.textContent = window.PRECO; });
+    document.querySelectorAll('[data-preco-completo]').forEach(function (el) { el.textContent = window.PRECO_COMPLETO; });
+
+    // faixa do topo: data de hoje
+    var d = new Date(), dd = function (n) { return String(n).padStart(2, '0'); };
+    document.querySelectorAll('[data-hoje]').forEach(function (el) { el.textContent = dd(d.getDate()) + '/' + dd(d.getMonth() + 1) + '/' + d.getFullYear(); });
+
+    // botões de compra: link do plano + UTMs da URL
+    var q = new URLSearchParams(location.search);
+    var comUtm = function (link) { if (/^https?:/.test(link)) { var u = new URL(link); q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); }); link = u.toString(); } return link; };
+    document.querySelectorAll('.ir-checkout').forEach(function (a) {
+      var link = a.getAttribute('data-plano') === 'completo' ? window.CHECKOUT_COMPLETO : window.CHECKOUT_BASICO;
+      a.setAttribute('href', comUtm(link));
+      a.addEventListener('click', function (e) {
+        if (!/^https?:/.test(link)) { e.preventDefault(); alert('Link de checkout ainda não configurado (CHECKOUT_BASICO / CHECKOUT_COMPLETO no topo de _geracao/cabeca.html).'); return; }
+        window.__indoParaCheckout = true;
+        if (window.fbq) fbq('track', 'InitiateCheckout');
+      });
+    });
+    // ESTE SELETOR ANDA JUNTO COM O GATEWAY (Wiapy). Trocou de gateway, troca aqui.
+    document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function (a) {
+      a.addEventListener('click', function () { window.__indoParaCheckout = true; });
+    });
+    // âncoras internas por scroll programático (não mexem no histórico)
+    document.querySelectorAll('.ir-ancora').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var alvo = document.getElementById((b.getAttribute('href') || '#planos').slice(1));
+        if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  });
+</script>
+<style>
+/* ============================================================
+   LAYOUT = LP no ar dos Pergolados (funis/pergolados-madeira, que é o design v1 polido da alvenaria), sem mudar medida.
+   Paleta = a do entregável do Pomar no Vaso (páginas reais): --vinho = verde-folha #145A30 (o verde dos títulos e do rodapé do PDF)
+   e --ouro = laranja-coral #E5502F (as faixas "FICHA TÉCNICA", "DICA DE OURO"); --ouro-luz #FFB596 é o coral claro usado sobre o verde.
+   Os nomes --vinho/--ouro ficaram para o CSS bater linha a linha com o da pergolados. Botão de compra verde #1E9E57, padrão da casa.
+   Títulos: Archivo (semiexpandida, 800). Texto: Inter.
+   ============================================================ */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:700 900;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:700 900;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --vinho:#145A30; --vinho-esc:#0B4322; --vinho-noite:#06301A; --vinho-cl:#E4F1E6; --vinho-cl2:#F2F8F1;
+  --ouro:#E5502F; --ouro-esc:#C63F22; --ouro-cl:#FCE6DE; --ouro-txt:#A23419; --ouro-luz:#FFB596;
+  --verde:#1E9E57; --verde-esc:#167F46; --verde-cl:#E2F4EA;
+  --tinta:#1E2621; --texto:#39423C; --cinza:#646C66; --cinza-cl:#959C96; --linha:#ECE3D8; --linha-2:#E2D6C8;
+  --papel:#FFFBF4; --areia:#F8F0E3; --branco:#FFFFFF;
+  --raio:20px; --raio-p:14px;
+  --sombra:0 1px 2px rgba(16,40,26,.05),0 6px 20px rgba(16,40,26,.06);
+  --sombra-m:0 2px 4px rgba(16,40,26,.05),0 14px 34px rgba(16,40,26,.10);
+  --sombra-forte:0 4px 10px rgba(16,40,26,.08),0 24px 56px rgba(16,40,26,.20);
+  --titulo:'Archivo','Arial Black',system-ui,sans-serif;
+  --fonte:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--fonte);font-size:16.5px;line-height:1.6;color:var(--texto);background:var(--papel);overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.estreito{max-width:760px}
+section{padding:64px 0}
+.centro{text-align:center}
+h1,h2,h3{font-family:var(--titulo);font-stretch:108%;font-weight:800;color:var(--tinta);letter-spacing:-.022em;text-wrap:balance}
+h1{line-height:1.02}
+h2{font-size:clamp(28px,7.6vw,44px);line-height:1.08;margin-bottom:14px}
+h3{font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.012em}
+h1 em,h2 em{font-style:normal;color:var(--vinho)}
+p{text-wrap:pretty}
+.ico{width:1.1em;height:1.1em;flex:none;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+
+/* fundos: papel quadriculado bem leve (prancheta) alternando com areia */
+.grade-bg{background-color:var(--papel);
+  background-image:linear-gradient(rgba(20,90,48,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,90,48,.045) 1px,transparent 1px);
+  background-size:96px 96px;background-position:center -1px}
+.creme-2{background:var(--areia)}
+
+/* etiqueta de seção: texto verde entre dois tracinhos terracota */
+.tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--fonte);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--vinho);margin-bottom:14px;line-height:1.3}
+.tag::before,.tag::after{content:"";width:20px;height:3px;border-radius:3px;background:var(--ouro);flex:none}
+.sobretitulo{display:block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza);margin-bottom:10px}
+.sub-sec{color:var(--cinza);font-size:15.5px;max-width:560px;margin:0 auto}
+
+/* botões: verde de compra, sólido, com relevo */
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--fonte);font-weight:800;font-size:18px;letter-spacing:-.005em;
+  text-decoration:none;color:#fff;background:linear-gradient(180deg,#23B063 0%,var(--verde) 55%,#1A8F4E 100%);padding:19px 28px;min-height:62px;border-radius:14px;width:100%;max-width:470px;margin:0 auto;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 0 #157541,0 12px 26px rgba(30,158,87,.34);transition:transform .14s,box-shadow .14s,filter .14s;border:0;cursor:pointer;text-align:center;line-height:1.2;text-shadow:0 1px 1px rgba(0,0,0,.12)}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 #157541,0 6px 14px rgba(30,158,87,.3)}
+.btn .ico{width:22px;height:22px;stroke-width:2.6;transition:transform .14s}
+.btn:hover .ico{transform:translateX(3px)}
+.btn.escuro{background:linear-gradient(180deg,#2E3D33,#1B271F);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 #0c140f,0 10px 22px rgba(22,34,27,.25);font-size:16.5px}
+.btn.contorno{background:linear-gradient(180deg,#23B063 0%,var(--verde) 55%,#1A8F4E 100%)}
+.pulsa{animation:pulsa 2.6s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@media (prefers-reduced-motion:reduce){.pulsa{animation:none}html{scroll-behavior:auto}}
+
+/* lista com check: bolinha verde com o visto terracota clara */
+.checks{list-style:none;display:grid;gap:11px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:var(--texto)}
+.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:0;border-radius:50%;
+  background:var(--vinho) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4B990' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.checks li.nao::before{background:#E4DCD3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23857A72' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/10px no-repeat}
+.checks li.nao{color:var(--cinza-cl);text-decoration:line-through;text-decoration-color:rgba(154,145,138,.6)}
+.checks li.bn::before{background:var(--ouro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='10' rx='1'/%3E%3Cpath d='M3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0'/%3E%3C/svg%3E") center/13px no-repeat}
+.checks b{color:var(--tinta)}
+
+/* ============ FAIXA DO TOPO ============ */
+.faixa-topo{background:var(--vinho-esc);color:#fff;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:10px 14px;line-height:1.3;border-bottom:3px solid var(--ouro)}
+.faixa-topo b{color:var(--ouro-luz);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ============ HERO ============ */
+.hero{padding:30px 0 56px;position:relative}
+.hero .tag{background:var(--ouro);color:#fff;padding:8px 16px;border-radius:999px;font-size:11.5px;letter-spacing:.12em;box-shadow:0 4px 12px rgba(229,80,47,.25)}
+.hero .tag::before,.hero .tag::after{display:none}
+.hero h1{font-size:clamp(36px,10.4vw,64px);margin:4px 0 16px;font-weight:900}
+.hero h1 em{display:inline;color:var(--vinho);background:linear-gradient(180deg,transparent 70%,rgba(240,120,90,.34) 70%,rgba(240,120,90,.34) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em}
+.hero .sub{font-size:16.5px;line-height:1.6;color:var(--cinza);max-width:560px;margin:0 auto}
+.capa-hero{max-width:640px;margin:28px auto 26px;position:relative}
+.capa-hero img{border-radius:18px;box-shadow:var(--sombra-forte);outline:1px solid rgba(16,40,26,.06)}
+.hero .acao .checks{max-width:440px;margin:24px auto 0;background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:18px 18px;box-shadow:var(--sombra);text-align:left}
+.hero .checks li{font-weight:500;font-size:15px}
+
+/* ============ PRÉVIA: 2 CARROSSÉIS ============ */
+.previa{padding-bottom:56px}
+.rot-car{display:flex;align-items:center;gap:10px;justify-content:center;margin:34px auto 12px;font-weight:700;font-size:15px;color:var(--tinta);max-width:520px;line-height:1.35;text-align:left}
+.rot-car span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--vinho);color:var(--ouro-luz);font-family:var(--titulo);font-weight:800;font-size:15px;flex:none}
+.marq{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;padding:10px 0 20px}
+.marq.arrastando{cursor:grabbing}
+.marq .trilho{display:flex;gap:16px;width:max-content;will-change:transform}
+.marq .card-pg{flex:none;width:min(80vw,420px);background:#fff;border-radius:14px;padding:6px;box-shadow:var(--sombra-m);border:1px solid var(--linha)}
+.marq .card-pg img{border-radius:9px;pointer-events:none;-webkit-user-drag:none}
+
+/* ============ DORES ============ */
+.dores{display:grid;gap:14px;margin-top:30px}
+.dor{display:grid;grid-template-columns:56px 1fr;grid-template-areas:"ic n" "ic txt";column-gap:16px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:20px 20px;box-shadow:var(--sombra);position:relative;overflow:hidden}
+.dor::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ouro)}
+.dor .n{grid-area:n;font-family:var(--titulo);font-weight:800;font-size:12px;letter-spacing:.14em;color:var(--ouro-esc);align-self:end;line-height:1;margin-bottom:6px}
+.dor .ic{grid-area:ic;width:56px;height:56px;border-radius:16px;background:var(--vinho-cl);display:grid;place-items:center;color:var(--vinho)}
+.dor .ic svg{width:28px;height:28px}
+.dor > div:last-child{grid-area:txt;align-self:start}
+.dor h3{font-size:19px;line-height:1.18;color:var(--tinta)}
+.dor p{font-size:15px;color:var(--cinza);margin-top:4px;line-height:1.45}
+
+/* ============ ANTES E DEPOIS ============ */
+.ads{display:grid;gap:22px;margin-top:30px}
+.ad-box{background:#fff;border:1px solid var(--linha);border-radius:24px;padding:14px 14px 14px;box-shadow:var(--sombra)}
+.ad-box h3{display:flex;align-items:center;gap:10px;margin:2px 2px 12px;font-size:17px}
+.ad-box h3 i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--vinho);color:var(--ouro-luz);font-size:14px;font-family:var(--titulo);flex:none}
+.ad{--p:50%;position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#EAE2D8;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;outline:none}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.ad .antes{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ad .linha{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35)}
+.ad .bola{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--vinho);
+  display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.35)}
+.ad .bola svg{width:26px;height:26px;stroke-width:2.6}
+.ad .rot{position:absolute;top:12px;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:8px;pointer-events:none}
+.ad .rot.r-antes{left:12px;background:rgba(34,26,23,.82);color:#fff}
+.ad .rot.r-depois{right:12px;background:var(--ouro);color:#fff}
+.ad:focus-visible{box-shadow:0 0 0 4px var(--ouro)}
+.dica{display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cinza);margin-top:18px}
+.dica .ico{color:var(--vinho);width:20px;height:20px}
+.ilustr{font-size:12px;color:var(--cinza-cl);text-align:center;margin-top:8px}
+
+/* ============ BENEFÍCIOS / PRA QUEM É ============ */
+.benef{display:grid;gap:12px;margin-top:30px}
+.bf{display:flex;gap:15px;align-items:flex-start;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px 18px;box-shadow:var(--sombra)}
+.bf .ic{flex:none;width:46px;height:46px;border-radius:13px;background:var(--vinho);color:var(--ouro-luz);display:grid;place-items:center;box-shadow:0 6px 14px rgba(20,90,48,.22)}
+.bf .ic svg{width:24px;height:24px}
+.bf b{display:block;font-family:var(--titulo);font-stretch:104%;font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--tinta);line-height:1.25;margin-top:1px}
+.benef:has(> .bf:nth-child(4):last-child) .bf .ic{background:var(--ouro);color:#fff;box-shadow:0 6px 14px rgba(229,80,47,.3)}
+.bf span{display:block;font-size:14.5px;color:var(--cinza);margin-top:3px;line-height:1.5}
+
+/* faixa de chamada no meio */
+.faixa-cta{position:relative;overflow:hidden;color:#fff;text-align:center;padding:60px 0;
+  background:radial-gradient(120% 90% at 50% 0%,#1F7A43 0%,var(--vinho) 45%,var(--vinho-esc) 100%)}
+.faixa-cta::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:48px 48px}
+.faixa-cta .wrap{position:relative}
+.faixa-cta h2{color:#fff;font-size:clamp(25px,6.6vw,38px)}
+.faixa-cta p{color:#D3EADB;margin-bottom:24px;font-weight:500}
+
+/* ============ O QUE VOCÊ RECEBE ============ */
+.receber .caixa{background:#fff;border:1px solid var(--linha);border-radius:26px;padding:26px 20px 24px;box-shadow:var(--sombra-m);max-width:760px;margin:30px auto 0}
+.receber .caixa > .checks li{font-size:15.5px}
+.duas-pg{display:grid;gap:14px;margin-top:24px}
+.ver-pg{display:block;background:var(--areia);border-radius:14px;overflow:hidden;border:1px solid var(--linha)}
+.ver-pg img{width:100%;height:auto}
+.ver-pg .leg{display:block;padding:11px 14px 12px;font-weight:700;font-size:13.5px;color:var(--vinho);line-height:1.25;border-top:1px solid var(--linha);background:#fff}
+.tit-lista{text-align:center;margin:30px 0 12px;font-size:21px}
+.lista-100 details{border:1px solid var(--linha);border-radius:14px;margin-top:8px;background:var(--papel);overflow:hidden}
+.lista-100 details[open]{background:#fff;box-shadow:var(--sombra)}
+.lista-100 summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;color:var(--tinta);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lista-100 summary::-webkit-details-marker{display:none}
+.lista-100 summary .qtd{margin-left:auto;font-weight:700;font-size:12.5px;color:var(--vinho);background:var(--vinho-cl);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.lista-100 summary .seta{flex:none;width:28px;height:28px;border-radius:50%;background:var(--vinho-cl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F5E3A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s}
+.lista-100 details[open] summary .seta{transform:rotate(180deg)}
+.lista-100 ul{list-style:none;padding:2px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;font-size:13.5px;color:var(--texto);line-height:1.35}
+.lista-100 li{position:relative;padding-left:15px}
+.lista-100 li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:2px;background:var(--ouro)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;padding-top:20px;border-top:1px solid var(--linha)}
+.chips span{background:var(--areia);border:1px solid var(--linha);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--texto)}
+
+/* ============ BÔNUS ============ */
+#bonus h2{margin-bottom:12px}
+#bonus .tag{margin:4px 0 0}
+.bonus-lista{display:grid;gap:22px;margin-top:34px}
+.bonus{position:relative;background:#fff;border:1px solid var(--linha);border-radius:24px;padding:36px 22px 24px;text-align:center;box-shadow:var(--sombra)}
+.bonus .num{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--vinho);color:var(--ouro-luz);font-family:var(--titulo);font-weight:800;font-size:13px;letter-spacing:.1em;
+  text-transform:uppercase;padding:7px 16px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 14px rgba(20,90,48,.25)}
+.capa-img{width:190px;max-width:70%;margin:0 auto 14px;filter:drop-shadow(0 14px 18px rgba(16,40,26,.22))}
+.bonus h3{font-size:19px}
+.bonus p{font-size:14.5px;color:var(--cinza);margin-top:6px;line-height:1.5}
+.bonus .val{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--verde-cl);border-radius:10px;padding:7px 14px;font-weight:800;font-size:14px;letter-spacing:.04em;color:var(--verde-esc)}
+.bonus .val s{color:var(--cinza-cl);font-weight:600;letter-spacing:0}
+.bonus .so{display:block;font-size:12.5px;color:var(--cinza-cl);margin-top:9px}
+.total-bonus{text-align:center;font-weight:700;font-size:16.5px;margin:30px auto 0;color:var(--tinta);background:#fff;border:1px dashed var(--linha-2);border-radius:14px;padding:14px 18px;max-width:560px}
+.total-bonus em{font-style:normal;color:var(--verde-esc)}
+
+/* ============ PLANOS ============ */
+#planos .tag{background:var(--vinho);color:var(--ouro-luz);padding:8px 16px;border-radius:999px;letter-spacing:.1em}
+#planos .tag::before,#planos .tag::after{display:none}
+.planos-grid{display:grid;gap:26px;margin-top:32px;align-items:start}
+.plano{position:relative;background:#fff;border:1px solid var(--linha);border-radius:26px;padding:28px 22px 26px;box-shadow:var(--sombra-m);text-align:center}
+.plano .nome{font-family:var(--titulo);font-stretch:112%;font-weight:800;font-size:23px;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta)}
+.plano .mock{position:relative;height:150px;margin:18px auto 6px;max-width:290px}
+.plano.top .mock{margin-bottom:62px}
+.plano .mock img{position:absolute;width:62%;border-radius:5px;border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.plano .mock .m1{left:0;top:18px;transform:rotate(-6deg)}
+.plano .mock .m2{right:0;top:18px;transform:rotate(6deg)}
+.plano .mock .m3{left:19%;top:0;z-index:2}
+.plano .mock .capinhas{position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);width:max-content;display:flex;align-items:flex-end;z-index:3}
+.plano .mock .capinhas img{position:static;transform:none;border:0;border-radius:0;box-shadow:none;width:74px;height:auto;margin:0 -6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+.plano .voce{display:flex;align-items:center;gap:12px;font-weight:800;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza-cl);margin:20px 0 14px}
+.plano .voce::before,.plano .voce::after{content:"";flex:1;height:1px;background:var(--linha)}
+.plano .checks{text-align:left;max-width:340px;margin:0 auto}
+.plano .checks li{font-size:15px}
+.plano .de{margin-top:22px;font-size:14.5px;color:var(--cinza)}
+.plano .de s{color:var(--vinho);text-decoration-thickness:2px}
+.plano .valor{font-family:var(--titulo);font-stretch:104%;font-weight:900;font-size:56px;line-height:1.02;color:var(--tinta);letter-spacing:-.03em;margin-top:2px}
+.plano .valor small{font-size:24px;letter-spacing:0;vertical-align:.7em;margin-right:-4px}
+.plano .unico{font-size:13px;color:var(--cinza);margin-bottom:20px}
+.plano.top{border:2px solid var(--vinho);padding-top:38px;box-shadow:0 0 0 6px rgba(20,90,48,.07),var(--sombra-forte)}
+.plano.top .valor{color:var(--vinho)}
+.plano .fita{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--ouro);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.1em;
+  text-transform:uppercase;padding:8px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(229,80,47,.35)}
+.plano .inclusos{display:inline-block;margin-top:10px;background:var(--vinho-cl);color:var(--vinho);font-weight:800;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.plano .econ{display:inline-block;background:var(--verde-cl);color:var(--verde-esc);font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;margin:0 0 20px}
+.selinhos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.selinhos span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linha);background:var(--papel);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--texto)}
+.selinhos svg{width:15px;height:15px;color:var(--vinho)}
+
+/* ============ GARANTIA ============ */
+.gar{display:flex;gap:22px;align-items:center;flex-direction:column;text-align:center;max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--linha);border-radius:26px;padding:32px 22px;box-shadow:var(--sombra-m)}
+.gar .selo-g{width:132px;height:132px;border-radius:50%;flex:none;display:grid;place-items:center;text-align:center;color:#fff;
+  background:radial-gradient(circle at 50% 35%,#1F7A43,var(--vinho-esc));box-shadow:0 0 0 5px #fff,0 0 0 9px var(--ouro),0 14px 30px rgba(6,48,26,.3);font-weight:800;text-transform:uppercase;line-height:1}
+.gar .selo-g b{font-family:var(--titulo);font-size:54px;display:block;color:var(--ouro-luz);line-height:.95}
+.gar .selo-g span{font-size:11px;letter-spacing:.1em}
+.gar h2{font-size:clamp(24px,6.2vw,34px)}
+.gar p{color:var(--cinza)}
+
+/* ============ FAQ ============ */
+.faq details{background:#fff;border:1px solid var(--linha);border-radius:14px;margin-top:10px;overflow:hidden;transition:box-shadow .15s}
+.faq .centro + details{margin-top:28px}
+.faq details[open]{box-shadow:var(--sombra)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 56px 18px 18px;font-weight:700;font-size:15.5px;color:var(--tinta);position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:16px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--vinho-cl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F5E3A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.faq details p{padding:0 18px 18px;font-size:15px;color:var(--cinza);line-height:1.6}
+
+/* ============ FINAL ============ */
+.final{position:relative;overflow:hidden;color:#fff;text-align:center;padding:68px 0 74px;
+  background:radial-gradient(110% 80% at 50% 0%,#0F4E29 0%,var(--vinho-esc) 45%,var(--vinho-noite) 100%)}
+.final::before{content:"";position:absolute;inset:0;opacity:.45;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px}
+.final .wrap{position:relative}
+.final h2{color:#fff}
+.final .sub{color:#CFE3D6;max-width:520px;margin:0 auto}
+.final .preco{margin:26px auto 26px;max-width:360px;background:rgba(255,255,255,.06);border:1px solid rgba(255,181,150,.35);border-radius:20px;padding:18px 16px 16px}
+.final .preco .de{font-size:15px;color:#BCD6C6}
+.final .preco .de s{color:#FFB596}
+.final .preco .valor{font-family:var(--titulo);font-stretch:104%;font-weight:900;font-size:64px;line-height:1.02;color:var(--ouro-luz);letter-spacing:-.03em}
+.final .preco .valor small{font-size:26px;vertical-align:.8em;letter-spacing:0;margin-right:-4px}
+.final .preco .unico{font-size:13.5px;color:#BCD6C6}
+
+footer{background:#0A2516;color:#93AE9F;font-size:12.5px;text-align:center;padding:30px 18px 34px;line-height:1.75}
+footer b{color:#E4F1E6}
+footer a{color:var(--ouro-luz)}
+
+/* ============ TABLET / DESKTOP ============ */
+@media (min-width:760px){
+  section{padding:92px 0}
+  .dores{grid-template-columns:1fr 1fr;gap:16px}
+  .ads{grid-template-columns:repeat(4,1fr);gap:16px}
+  .benef{grid-template-columns:1fr 1fr;gap:14px}
+  .bonus-lista{grid-template-columns:1fr 1fr;gap:26px 22px}
+  .planos-grid{grid-template-columns:1fr 1fr;max-width:920px;margin-left:auto;margin-right:auto}
+  .gar{flex-direction:row;text-align:left;padding:38px 40px;gap:34px}
+  .duas-pg{grid-template-columns:1fr 1fr}
+  .lista-100 ul{grid-template-columns:repeat(3,1fr)}
+  .receber .caixa{padding:34px 34px 30px}
+  .faixa-cta{padding:76px 0}
+}
+@media (min-width:1000px){
+  .hero{padding:56px 0 84px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:0 56px;align-items:center;grid-template-areas:"txt img" "btn img"}
+  .hero .txt{grid-area:txt;text-align:left;align-self:end}
+  .hero .txt .sub{margin-left:0}
+  .hero .capa-hero{grid-area:img;margin:0}
+  .hero .acao{grid-area:btn;align-self:start;margin-top:28px}
+  .hero .acao .btn{margin-left:0}
+  .hero .acao .checks{margin-left:0}
+  .benef{grid-template-columns:repeat(3,1fr)}
+  .benef:has(> .bf:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}
+  .benef:has(> .bf:nth-child(4):last-child) .bf{flex-direction:column;gap:12px}
+  .bonus-lista{grid-template-columns:repeat(4,1fr);gap:18px}
+  .bonus{padding:36px 18px 22px;display:flex;flex-direction:column;align-items:center}
+  .bonus .val{margin-top:auto}
+  .bonus p{margin-bottom:16px}
+  .ad-box h3{min-height:2.5em;font-size:16px}
+  .hero .acao .checks{max-width:470px}
+}
+
+/* ============ BLOCOS DA v3 (vídeo da obra, dúvidas, serve pra sua casa, como funciona) no acabamento da versão 1 ============ */
+.video-hero{position:relative;max-width:350px;margin:29px auto 22px}
+.video-hero video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:6px solid #fff;background:#EAE2D8;
+  box-shadow:0 0 0 1px var(--linha),var(--sombra-forte)}
+.video-hero .selo-vid{position:absolute;z-index:2;left:50%;top:-15px;transform:translateX(-50%);white-space:nowrap;background:var(--vinho);color:var(--ouro-luz);
+  font-weight:800;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;border-radius:999px;box-shadow:0 8px 18px rgba(20,90,48,.3)}
+.video-hero .leg-vid{display:block;text-align:center;font-size:13px;font-weight:500;color:var(--cinza);margin-top:12px}
+
+/* dúvidas depois da foto */
+.duv{display:grid;gap:12px;margin-top:30px}
+.dv{background:#fff;border:1px solid var(--linha);border-radius:18px;box-shadow:var(--sombra);overflow:hidden}
+.dv .q{display:flex;gap:12px;align-items:center;padding:15px 18px;font-family:var(--titulo);font-stretch:104%;font-weight:700;font-size:16.5px;letter-spacing:-.01em;line-height:1.25;color:var(--tinta);background:var(--vinho-cl2);border-bottom:1px solid var(--linha)}
+.dv .q i{flex:none;width:28px;height:28px;border-radius:8px;background:var(--ouro);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:15px}
+.dv .r{display:flex;gap:12px;align-items:flex-start;padding:14px 18px 16px;font-size:14.5px;color:var(--texto);line-height:1.55}
+.dv .r b{color:var(--vinho)}
+.dv .r:before{content:"";flex:none;width:28px;height:28px;border-radius:50%;
+  background:var(--vinho) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4B990' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat}
+.duv-fecho{position:relative;text-align:center;font-family:var(--titulo);font-stretch:104%;font-weight:700;font-size:19px;letter-spacing:-.012em;line-height:1.35;color:var(--tinta);
+  margin:30px auto 0;max-width:640px;background:#fff;border:1px solid var(--linha);border-top:4px solid var(--ouro);border-radius:18px;padding:22px 22px;box-shadow:var(--sombra)}
+.duv-fecho em{font-style:normal;color:var(--vinho)}
+
+/* serve pra sua casa */
+.serve{display:grid;gap:16px;margin-top:30px}
+.serve .bx{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:26px 20px 22px;box-shadow:var(--sombra);text-align:center}
+.serve .bx h3{font-size:21px;line-height:1.2;margin-bottom:8px}
+.serve .bx h3 em{font-style:normal;color:var(--vinho)}
+.serve .bx p{font-size:14.5px;color:var(--cinza);line-height:1.55;max-width:420px;margin:0 auto}
+.serve .chips{border-top:0;padding-top:0;margin-top:16px}
+.serve .chips span{background:var(--papel)}
+.serve .chips span b{color:var(--vinho);font-weight:800}
+
+/* como funciona: 4 passos */
+.passos{display:grid;gap:12px;margin-top:30px}
+.passo{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px 18px;box-shadow:var(--sombra)}
+.passo .n{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--vinho);color:var(--ouro-luz);font-family:var(--titulo);font-stretch:108%;font-weight:900;font-size:19px;letter-spacing:-.01em;box-shadow:0 6px 14px rgba(20,90,48,.22)}
+.passo b{display:block;font-family:var(--titulo);font-stretch:104%;font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--tinta);line-height:1.25}
+.passo span{display:block;font-size:14.5px;color:var(--cinza);line-height:1.5;margin-top:2px}
+
+@media (min-width:760px){
+  .duv{grid-template-columns:1fr 1fr;gap:14px}
+  .serve{grid-template-columns:1fr 1fr}
+  .passos{grid-template-columns:1fr 1fr;gap:14px}
+}
+@media (min-width:1000px){
+  .hero .video-hero{grid-area:img;margin:20px auto 0;max-width:400px}
+  .passos{grid-template-columns:repeat(4,1fr)}
+  .passo{flex-direction:column;align-items:flex-start;padding:20px}
+}
+
+/* ============ HERO: as 2 folhas do projeto 001 + selo (como na página original) ============ */
+.folhas{position:relative;max-width:560px;margin:28px auto 38px;aspect-ratio:1536/1180}
+.folhas .folha{position:absolute;width:86%;border-radius:10px;overflow:hidden;background:#fff;box-shadow:var(--sombra-forte);border:5px solid #fff}
+.folhas .folha img{border-radius:0;box-shadow:none;outline:0;display:block;width:100%;height:auto}
+.folhas .f2{right:0;top:0;transform:rotate(3deg)}
+.folhas .f1{left:0;bottom:0;transform:rotate(-2.5deg)}
+.selo-folha{position:absolute;z-index:3;right:-4px;bottom:-14px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:var(--vinho);color:#fff;font-weight:800;font-size:12px;line-height:1.1;text-transform:uppercase;letter-spacing:.04em;box-shadow:0 8px 18px rgba(0,0,0,.22);
+  border:3px dashed rgba(255,255,255,.55);outline:4px solid var(--vinho)}
+.selo-folha b{display:block;font-family:var(--titulo);font-size:28px;line-height:1}
+@media (min-width:1000px){ .hero .folhas{grid-area:img;margin:0 auto;width:100%} }
+/* ============ AJUSTES DO POMAR NO VASO (só o que o conteúdo pede; o resto é o CSS da pergolados com a paleta do entregável) ============ */
+.final h2 em{color:var(--ouro-luz)}
+.capa-img{width:250px;max-width:84%}
+
+/* hero: as 3 páginas da jabuticaba em leque (página A4 em pé), p1 na frente */
+.folhas3{position:relative;max-width:520px;margin:26px auto 44px;aspect-ratio:1/0.98}
+.folhas3 .folha{position:absolute;width:56%;border-radius:8px;overflow:hidden;background:#fff;box-shadow:var(--sombra-forte);border:4px solid #fff}
+.folhas3 .folha img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none;outline:0}
+.folhas3 .f-esq{left:0;top:7%;transform:rotate(-7deg)}
+.folhas3 .f-dir{right:0;top:7%;transform:rotate(7deg)}
+.folhas3 .f-meio{left:22%;top:0;z-index:2}
+.folhas3 .selo-folha{right:2px;bottom:-6px}
+@media (min-width:1000px){ .hero .folhas3{grid-area:img;margin:0 auto;width:100%} }
+
+/* prévia: cartões de página em pé */
+.marq .card-pg{width:min(64vw,290px)}
+
+/* pra você que: foto da avatar + personas */
+.pv-pra{display:grid;gap:22px;margin-top:28px;align-items:center}
+.pv-foto{margin:0 auto;max-width:330px;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 1px var(--linha),var(--sombra-forte)}
+.pv-foto img{display:block;width:100%;height:auto}
+.pv-pra .dores{margin-top:0}
+@media (min-width:760px){ .pv-pra .dores{grid-template-columns:1fr 1fr} }
+@media (min-width:1000px){ .pv-pra{grid-template-columns:340px 1fr;gap:34px} .pv-foto{max-width:none} }
+
+/* dá fruto em vaso: vídeo + mecanismo + comentários reais */
+.pv-da{display:grid;gap:10px;margin-top:22px;align-items:center}
+.pv-mec{max-width:560px;margin:0 auto}
+.pv-mec-txt{font-size:17px;line-height:1.6;color:var(--texto);text-align:center}
+.pv-mec-txt b{color:var(--vinho)}
+.pv-falas-tit{margin:24px 0 10px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro-esc);text-align:center}
+.pv-falas{display:grid;gap:10px}
+.pv-falas blockquote{background:#fff;border:1px solid var(--linha);border-left:4px solid var(--ouro);border-radius:14px;padding:13px 16px;font-size:15px;line-height:1.5;font-style:italic;color:var(--texto);box-shadow:var(--sombra)}
+@media (min-width:1000px){ .pv-da{grid-template-columns:360px 1fr;gap:44px} .pv-mec-txt,.pv-falas-tit{text-align:left} .pv-mec{margin:0} }
+
+/* antes e depois: 4 pares (2 x 2 no tablet, 4 no desktop) */
+@media (min-width:760px){ .ads{grid-template-columns:1fr 1fr;max-width:760px;margin-left:auto;margin-right:auto} }
+@media (min-width:1000px){ .ads{grid-template-columns:repeat(4,1fr);max-width:none} .ad-box h3{min-height:0} }
+
+/* o que você recebe: as 3 páginas (no celular deslizam de lado; no desktop, lado a lado) */
+.tres-pg{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -20px 0;padding:4px 20px 10px;scrollbar-width:none}
+.tres-pg::-webkit-scrollbar{display:none}
+.tres-pg .ver-pg{flex:0 0 78%;scroll-snap-align:center;text-decoration:none}
+.pv-toque{text-align:center;font-size:13px;color:var(--cinza);margin-top:6px}
+@media (min-width:760px){ .tres-pg{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:24px 0 0;padding:0} }
+
+/* bônus: 3 */
+@media (min-width:1000px){ .bonus-lista{grid-template-columns:repeat(3,1fr);max-width:960px;margin-left:auto;margin-right:auto} }
+
+/* plano completo: páginas em pé no mock */
+.plano .mock{height:190px}
+.plano .mock img{width:40%}
+.plano .mock .m1{left:6%;top:16px}
+.plano .mock .m2{right:6%;left:auto;top:16px}
+.plano .mock .m3{left:30%;top:0}
+.plano .mock .capinhas img{width:84px;margin:0 -6px}
+</style>
+<script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("img").forEach(function(i){i.addEventListener("error",function(){i.style.display="none"})})});</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-setas" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></symbol>
+  <symbol id="i-mao" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-familia" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 10 0v2M12 21v-2a5 5 0 0 1 10 0v2"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-folha" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19l8-8"/></symbol>
+  <symbol id="i-vaso" viewBox="0 0 24 24"><path d="M5 11h14l-2 10H7z"/><path d="M12 11V6M12 7c0-2 2-4 5-4 0 3-2 4-5 4zM12 8c0-2-2-3.5-4.5-3.5 0 2.5 2 3.5 4.5 3.5z"/></symbol>
+  <symbol id="i-cesta" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5z"/><path d="M7 10l4-6M17 10l-4-6"/><circle cx="9" cy="14.5" r="1.4"/><circle cx="15" cy="14.5" r="1.4"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.5"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 8 2.4C20 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-predio" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></symbol>
+  <symbol id="i-muda" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/><path d="M7 21h10"/></symbol>
+</svg>
+
+<!-- faixa-topo: urgência provisória (o Heitor pode trocar) -->
+<div class="faixa-topo">⏱ Oferta especial somente hoje <b data-hoje>11/12/2026</b></div>
+
+<main>
+<!-- ============ 1. HERO (headline = O QUE é o produto, regra pagina-low-ticket-direto-ao-ponto; mockup = as 3 páginas REAIS da jabuticaba) ============ -->
+<section class="hero grade-bg">
+  <div class="wrap centro">
+    <div class="txt">
+      <span class="tag">Pra colher fruta do pé em casa</span>
+      <h1>+30 Frutíferas que <em>Dão Fruto em Vaso</em></h1>
+      <p class="sub">Jabuticaba, limão, acerola, amora, pitanga, mirtilo e mais. Cada fruta em 3 páginas, com a muda certa, o vaso de quantos litros e o que fazer em cada mês. Pra colher do pé no quintal pequeno, na área ou na varanda.</p>
+    </div>
+    <div class="capa-hero folhas3" aria-label="As 3 páginas da jabuticaba">
+      <div class="folha f-esq"><img src="img/carrossel/01-p2.webp" width="560" height="791" alt="Página 2 da jabuticaba: plantio passo a passo e calendário do ano" fetchpriority="high"></div>
+      <div class="folha f-dir"><img src="img/carrossel/01-p3.webp" width="560" height="791" alt="Página 3 da jabuticaba: diagnóstico E se...?" fetchpriority="high"></div>
+      <div class="folha f-meio"><img src="img/carrossel/01-p1.webp" width="560" height="791" alt="Página 1 da jabuticaba: ficha técnica com a foto do pé carregado" fetchpriority="high"></div>
+      <div class="selo-folha"><div><b>30</b>frutíferas</div></div>
+    </div>
+    <div class="acao">
+      <a href="#planos" class="btn ir-ancora pulsa">Quero as 30 frutíferas <svg class="ico"><use href="#i-seta"/></svg></a>
+      <ul class="checks">
+        <li>Da jabuticaba ao limão, à acerola, à amora e até ao caju</li>
+        <li>A muda certa e o vaso de quantos litros</li>
+        <li>O que fazer em cada mês: adubo, poda e florada</li>
+        <li>PDF no celular ou impresso, na hora</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. PRÉVIA DO MATERIAL (páginas reais do PDF Pomar-no-Vaso-V3) ============ -->
+<section class="previa creme-2">
+  <div class="wrap centro">
+    <span class="tag">Prévia do material</span>
+    <h2>Veja parte do que <em>você vai receber</em></h2>
+    <p class="sub-sec">Cada fruta tem 3 páginas. Arraste para o lado.</p>
+    <div class="rot-car"><span>1</span>Ficha técnica · o pé carregado, o sol, a rega, a terra, o vaso e a muda</div>
+  </div>
+  <div class="marq" data-dir="1" data-fila="1" aria-label="Fichas técnicas de 10 frutíferas"><div class="trilho"></div></div>
+  <div class="wrap centro">
+    <div class="rot-car"><span>2</span>Mãos na terra e "E se…?" · o plantio, o calendário do ano e como resolver cada problema</div>
+  </div>
+  <div class="marq" data-dir="-1" data-fila="2" aria-label="Páginas de plantio e de diagnóstico"><div class="trilho"></div></div>
+</section>
+
+<!-- ============ 3. PRA VOCÊ QUE (personas, no lugar das "dores" da pergolados; dor só de tempero, regra copy-aberta-sem-plantar-objecao).
+     Fontes no ESTUDO.md: sonho/nostalgia (seções 3 e 7), quintal pequeno/apartamento (1 e 3), netos (3 e 7), "só dá folha" (2), "mão ruim" (5), muda que ganhou (1). ============ -->
+<section class="grade-bg">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag terra">Pra quem é</span>
+      <h2>Esse material é <em>pra você que…</em></h2>
+    </div>
+    <div class="pv-pra">
+      <figure class="pv-foto"><img src="img/fotos/avatar-jabuticabeira.webp" width="600" height="750" alt="Mulher sorrindo ao lado de uma jabuticabeira carregada no vaso, na área de casa" loading="lazy"></figure>
+      <div class="dores">
+        <div class="dor"><span class="n">01</span><div class="ic"><svg class="ico"><use href="#i-coracao"/></svg></div><div><h3>Sonha com um pé de jabuticaba</h3><p>Igual ao da casa da vó, carregado no tronco.</p></div></div>
+        <div class="dor"><span class="n">02</span><div class="ic"><svg class="ico"><use href="#i-casa"/></svg></div><div><h3>Tem quintal pequeno, área ou varanda</h3><p>E achava que pomar era coisa de sítio.</p></div></div>
+        <div class="dor"><span class="n">03</span><div class="ic"><svg class="ico"><use href="#i-familia"/></svg></div><div><h3>Quer ver os netos colhendo do pé</h3><p>Fruta fresca, sem veneno, aí em casa.</p></div></div>
+        <div class="dor"><span class="n">04</span><div class="ic"><svg class="ico"><use href="#i-folha"/></svg></div><div><h3>Já tem um pé que só dá folha</h3><p>Tá lindo, mas fruta que é bom, nada.</p></div></div>
+        <div class="dor"><span class="n">05</span><div class="ic"><svg class="ico"><use href="#i-mao"/></svg></div><div><h3>Acha que tem mão ruim pra planta</h3><p>Não é dom. É a muda, o vaso e o mês certos.</p></div></div>
+        <div class="dor"><span class="n">06</span><div class="ic"><svg class="ico"><use href="#i-muda"/></svg></div><div><h3>Ganhou ou comprou uma muda</h3><p>E não sabe nem de que vaso ela precisa.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. AS DÚVIDAS QUE VÊM DEPOIS DA FOTO (respondidas com as páginas REAIS da jabuticaba, Para o Codex/01-jabuticaba-p1/p2/p3).
+     Perguntas = as mais feitas no estudo (seção 4): vaso em litros, "leva 20 anos", apartamento, flor que cai, só dá folha, mês do adubo e da poda.
+     Sem prazo de fruto em lugar nenhum (regra copy-aberta-sem-plantar-objecao). ============ -->
+<section class="creme-2">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag">Você já viu o pé carregado</span>
+      <h2>Você viu a jabuticabeira no vaso e pensou: <em>"eu queria uma dessa"</em></h2>
+      <p class="sub-sec">Aí vêm as dúvidas. A ficha responde cada uma. Exemplo real, a jabuticaba, fruta 01 do material:</p>
+    </div>
+    <div class="duv">
+      <div class="dv"><div class="q"><i>?</i>"Vaso de quantos litros?"</div><div class="r"><span>Vem escrito: <b>no mínimo 40 litros, o ideal é de 60 a 100</b>, com furos no fundo. E cada fruta tem o seu: a amora, por exemplo, vai bem a partir de 30.</span></div></div>
+      <div class="dv"><div class="q"><i>?</i>"Me falaram que jabuticaba leva 20 anos pra dar"</div><div class="r"><span>Essa é a de semente. A ficha mostra a muda certa pra comprar: <b>enxertada ou híbrida, com 60 cm ou mais</b>, que vem de um galho de pé adulto.</span></div></div>
+      <div class="dv"><div class="q"><i>?</i>"Dá pra ter em apartamento?"</div><div class="r"><span>Serve, se a varanda pegar sol da manhã até a tarde. A jabuticaba pede <b>6 horas de sol direto</b>, e cada ficha diz onde a fruta vai bem: quintal, área ou varanda.</span></div></div>
+      <div class="dv"><div class="q"><i>?</i>"Floresceu e as flores caíram. Por quê?"</div><div class="r"><span>Na jabuticaba, é a terra que secou na florada. A correção: <b>de agosto a novembro, regue todo dia e cubra a terra com palha ou casca de pinus</b>.</span></div></div>
+      <div class="dv"><div class="q"><i>?</i>"Por que a minha só dá folha?"</div><div class="r"><span>A página 3 mostra as causas: <b>muda de semente, pouco sol ou adubo de folha o ano todo</b>. E o que fazer: muda enxertada, 6 horas de sol e adubo de florada em julho.</span></div></div>
+      <div class="dv"><div class="q"><i>?</i>"Quando eu adubo e podo?"</div><div class="r"><span>O calendário do ano diz mês a mês: <b>poda de limpeza em junho, adubo de florada em julho</b> e rega todo dia na florada.</span></div></div>
+    </div>
+    <p class="duv-fecho">E é assim nas 30 frutíferas: <em>cada uma com as respostas dela.</em></p>
+  </div>
+</section>
+
+<!-- ============ 5. DÁ FRUTO EM VASO? (quebra de objeção visual + mecanismo em 2 linhas, regra pagina-low-ticket).
+     Vídeo: Criativos/Transformacoes/G09.mp4 (Flow, a jabuticabeira crescendo no vaso da área), 4:5, mudo, em loop. Ilustrativo.
+     Comentários: REAIS, do estudo de público (ESTUDO.md seções 1 e 3), em vídeos de frutíferas em vaso no YouTube; NÃO são clientes nossos
+     e não são apresentados como depoimento do produto. ============ -->
+<section class="grade-bg">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag verde">Dá fruto em vaso?</span>
+      <h2>Dá. <em>E não precisa de sítio.</em></h2>
+    </div>
+    <div class="pv-da">
+      <div class="video-hero">
+        <span class="selo-vid">Do vaso vazio ao pé carregado</span>
+        <video src="img/video/jabuticabeira-cresce.mp4" poster="img/video/poster.webp" width="540" height="676" autoplay muted loop playsinline preload="metadata" aria-label="Jabuticabeira crescendo num vaso na área de casa"></video>
+        <span class="leg-vid">Imagem ilustrativa</span>
+      </div>
+      <div class="pv-mec">
+        <p class="pv-mec-txt">Não é adubo milagroso nem mão boa. São <b>3 acertos</b>: <b>a muda certa, o vaso do tamanho certo e o cuidado no mês certo</b>. É isso que a ficha de cada fruta te dá, pronto.</p>
+        <p class="pv-falas-tit">Quem já tem frutífera no vaso, conta:</p>
+        <div class="pv-falas">
+          <blockquote>"Tenho 12 frutíferas em vasos de 30 litros. Tenho frutas o ano todo."</blockquote>
+          <blockquote>"Tenho uma jabuticabeira em vaso no meu apartamento, sim, um apartamento. Ela tem dado cada vez mais frutos."</blockquote>
+          <blockquote>"Gente, estou até emocionada, meu pessegueiro anão está dando frutos! Não tenho nenhum talento para plantas."</blockquote>
+        </div>
+        <p class="ilustr">Comentários reais em vídeos de frutíferas em vaso no YouTube.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. ANTES E DEPOIS (Flow, Cenas de transformacao: G22-v1, G09-v1, G17-v1, G02-v2, recortados em 4:5) ============ -->
+<section class="creme-2">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag verde">Antes e depois</span>
+      <h2>O mesmo cantinho, <em>sem e com o pomar no vaso</em></h2>
+    </div>
+    <div class="ads">
+      <div class="ad-box">
+        <h3><i>1</i>Quintal pequeno</h3>
+        <div class="ad" tabindex="0" role="slider" aria-label="Antes e depois do quintal pequeno" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="img/antes-depois/quintal-depois.webp" width="640" height="800" alt="Canto do quintal com jabuticabeira, limoeiro e acerolas em vasos" loading="lazy">
+          <img class="antes" src="img/antes-depois/quintal-antes.webp" width="640" height="800" alt="Canto do quintal vazio, só o piso" loading="lazy">
+          <span class="rot r-antes">Antes</span><span class="rot r-depois">Depois</span>
+          <div class="linha"><span class="bola"><svg class="ico"><use href="#i-setas"/></svg></span></div>
+        </div>
+      </div>
+      <div class="ad-box">
+        <h3><i>2</i>Área da casa</h3>
+        <div class="ad" tabindex="0" role="slider" aria-label="Antes e depois da área da casa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="img/antes-depois/area-depois.webp" width="640" height="800" alt="Área da casa com uma jabuticabeira carregada num vaso grande" loading="lazy">
+          <img class="antes" src="img/antes-depois/area-antes.webp" width="640" height="800" alt="Área da casa vazia" loading="lazy">
+          <span class="rot r-antes">Antes</span><span class="rot r-depois">Depois</span>
+          <div class="linha"><span class="bola"><svg class="ico"><use href="#i-setas"/></svg></span></div>
+        </div>
+      </div>
+      <div class="ad-box">
+        <h3><i>3</i>Varanda de apartamento</h3>
+        <div class="ad" tabindex="0" role="slider" aria-label="Antes e depois da varanda de apartamento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="img/antes-depois/apartamento-depois.webp" width="640" height="800" alt="Varanda de apartamento com jabuticabeira, limoeiro e acerola em vasos" loading="lazy">
+          <img class="antes" src="img/antes-depois/apartamento-antes.webp" width="640" height="800" alt="Varanda de apartamento vazia" loading="lazy">
+          <span class="rot r-antes">Antes</span><span class="rot r-depois">Depois</span>
+          <div class="linha"><span class="bola"><svg class="ico"><use href="#i-setas"/></svg></span></div>
+        </div>
+      </div>
+      <div class="ad-box">
+        <h3><i>4</i>Laje</h3>
+        <div class="ad" tabindex="0" role="slider" aria-label="Antes e depois da laje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="img/antes-depois/laje-depois.webp" width="640" height="800" alt="Laje com limoeiros e laranjeiras em vasos" loading="lazy">
+          <img class="antes" src="img/antes-depois/laje-antes.webp" width="640" height="800" alt="Laje vazia de cimento" loading="lazy">
+          <span class="rot r-antes">Antes</span><span class="rot r-depois">Depois</span>
+          <div class="linha"><span class="bola"><svg class="ico"><use href="#i-setas"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="dica"><svg class="ico"><use href="#i-mao"/></svg>Arraste a barra para os lados</p>
+    <p class="ilustr">Imagens ilustrativas.</p>
+  </div>
+</section>
+
+<!-- ============ 7. BENEFÍCIOS (sem economia contra marceneiro: aqui o ganho é colher, acertar a compra e saber o que fazer) ============ -->
+<section class="grade-bg">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag">O que muda pra você</span>
+      <h2>Com a ficha na mão, <em>você não fica no achismo</em></h2>
+    </div>
+    <div class="benef">
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-cesta"/></svg></div><div><b>Colhe fruta do pé, em casa</b><span>Jabuticaba, limão, acerola, amora: do vaso direto pra mesa.</span></div></div>
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-muda"/></svg></div><div><b>Acerta a muda na compra</b><span>Sabe o que pedir no viveiro: enxertada, híbrida ou de estaca, e o tamanho.</span></div></div>
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-vaso"/></svg></div><div><b>Usa o vaso do tamanho certo</b><span>Os litros de cada fruta, sem gastar com vaso à toa.</span></div></div>
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-calendario"/></svg></div><div><b>Sabe o que fazer em cada mês</b><span>Adubo, poda, rega e florada no calendário do ano.</span></div></div>
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-lupa"/></svg></div><div><b>Entende o que o pé está dizendo</b><span>Folha amarela, bichinho, flor caindo: o que é e como resolver.</span></div></div>
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-familia"/></svg></div><div><b>Fruta pra família e pros vizinhos</b><span>Os netos colhendo no pé e o limão sobrando pra dar.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa-cta">
+  <div class="wrap estreito">
+    <h2>Já imaginou colher jabuticaba do pé, aí na sua casa?</h2>
+    <p>Aproveite a oferta por tempo limitado</p>
+    <a href="#planos" class="btn contorno ir-ancora">Quero as 30 frutíferas <svg class="ico"><use href="#i-seta"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ 8. COMO FUNCIONA (4 passos = as 3 páginas de cada fruta; responde "mão ruim" sem citar dor, corpo C3 de 11/12) ============ -->
+<section class="creme-2">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag">Como funciona</span>
+      <h2>Você não precisa de dedo verde. <em>Precisa da ficha certa.</em></h2>
+      <p class="sub-sec">Tudo é visual: foto, passo a passo e calendário. É abrir a fruta e seguir.</p>
+    </div>
+    <div class="passos">
+      <div class="passo"><span class="n">01</span><div><b>Escolhe a fruta</b><span>Pelo espaço que você tem: quintal, área, varanda ou laje.</span></div></div>
+      <div class="passo"><span class="n">02</span><div><b>Compra a muda e o vaso certos</b><span>A página 1 diz qual muda pedir e de quantos litros é o vaso.</span></div></div>
+      <div class="passo"><span class="n">03</span><div><b>Planta e segue o calendário</b><span>A página 2 mostra o plantio em 5 passos e o que fazer em cada mês.</span></div></div>
+      <div class="passo"><span class="n">04</span><div><b>Viu algo diferente? Abre o "E se…?"</b><span>A página 3 tem a foto de cada problema e como resolver.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. O QUE VOCÊ VAI RECEBER (lista + as 3 páginas da jabuticaba + as 30 por grupo; nomes de Para o Codex/frutas.json) ============ -->
+<section class="receber grade-bg" id="receber">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag verde">O que você recebe</span>
+      <h2>Tudo o que vem <em>no material</em></h2>
+    </div>
+    <div class="caixa">
+      <ul class="checks">
+        <li><span><b>30 frutíferas que dão fruto em vaso</b>: jabuticaba, limão, acerola, amora, pitanga, mirtilo, caju, figo, uva, morango e mais</span></li>
+        <li><span><b>Página 1, a ficha técnica</b>: a foto do pé carregado, sol, rega, terra, vaso em litros, qual muda comprar e onde colocar</span></li>
+        <li><span><b>Página 2, mãos na terra</b>: o plantio em 5 passos e o calendário do ano, mês a mês</span></li>
+        <li><span><b>Página 3, "E se…?"</b>: folha amarela, bichinho, flor que cai, fruto que racha, e como resolver cada um</span></li>
+        <li><span><b>PDF</b> pra abrir no celular ou imprimir e deixar perto dos vasos</span></li>
+      </ul>
+      <div class="tres-pg">
+        <a class="ver-pg" href="img/paginas/jabuticaba-p1.webp" target="_blank" rel="noopener">
+          <img src="img/paginas/jabuticaba-p1.webp" width="860" height="1215" alt="Página 1 da jabuticaba, a ficha técnica" loading="lazy">
+          <span class="leg">Página 1 · Ficha técnica</span>
+        </a>
+        <a class="ver-pg" href="img/paginas/jabuticaba-p2.webp" target="_blank" rel="noopener">
+          <img src="img/paginas/jabuticaba-p2.webp" width="860" height="1215" alt="Página 2 da jabuticaba, plantio passo a passo e calendário do ano" loading="lazy">
+          <span class="leg">Página 2 · Mãos na terra</span>
+        </a>
+        <a class="ver-pg" href="img/paginas/jabuticaba-p3.webp" target="_blank" rel="noopener">
+          <img src="img/paginas/jabuticaba-p3.webp" width="860" height="1215" alt="Página 3 da jabuticaba, diagnóstico E se...?" loading="lazy">
+          <span class="leg">Página 3 · E se…?</span>
+        </a>
+      </div>
+      <p class="pv-toque">Toque na página para ver maior</p>
+      <h3 class="tit-lista">As 30 frutíferas</h3>
+      <div class="lista-100" id="lista-30"></div>
+      <div class="chips"><span>PDF pra celular e computador</span><span>Pode imprimir</span><span>Envio imediato</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. BÔNUS: os 3 estão A PRODUZIR (fila do entregador; capas geradas no ChatGPT em 11/12). Temas = dores 2 e 3 e a crença nº 1 do estudo:
+     pragas (~329 menções), passarinho/morcego/sagui (~286, 2º no feed do Meta) e adubo caseiro (~221, a crença mais popular do tema). ============ -->
+<section class="creme-2" id="bonus">
+  <div class="wrap">
+    <div class="centro">
+      <span class="sobretitulo">E não para por aí, você também vai receber</span>
+      <h2>3 bônus exclusivos</h2>
+      <span class="tag terra" style="margin:4px 0 0">Só no plano completo</span>
+    </div>
+    <div class="bonus-lista">
+      <div class="bonus">
+        <span class="num">Bônus 01</span>
+        <img class="capa-img" src="img/bonus/bonus-1.webp" width="640" height="646" alt="Capa do bônus Pragas do Pomar no Vaso" loading="lazy">
+        <h3>Pragas do Pomar no Vaso</h3>
+        <p>Cochonilha, formiga, ferrugem e fungo: como reconhecer pela foto e tratar com o que você tem em casa.</p>
+        <span class="val"><s>R$ 19,90</s>GRÁTIS</span><span class="so">Incluso apenas no plano completo</span>
+      </div>
+      <div class="bonus">
+        <span class="num">Bônus 02</span>
+        <img class="capa-img" src="img/bonus/bonus-2.webp" width="640" height="622" alt="Capa do bônus Adubos Caseiros para Frutíferas" loading="lazy">
+        <h3>Adubos Caseiros para Frutíferas</h3>
+        <p>Casca de ovo, borra de café, babosa e farinha de osso: o que cada um faz, quanto usar e em que mês.</p>
+        <span class="val"><s>R$ 19,90</s>GRÁTIS</span><span class="so">Incluso apenas no plano completo</span>
+      </div>
+      <div class="bonus">
+        <span class="num">Bônus 03</span>
+        <img class="capa-img" src="img/bonus/bonus-3.webp" width="640" height="677" alt="Capa do bônus As Frutas São Suas" loading="lazy">
+        <h3>As Frutas São Suas</h3>
+        <p>Como proteger a colheita de passarinho, morcego e sagui: saquinho de tule, tela e outros truques simples.</p>
+        <span class="val"><s>R$ 19,90</s>GRÁTIS</span><span class="so">Incluso apenas no plano completo</span>
+      </div>
+    </div>
+    <p class="total-bonus">Total em bônus: R$ 59,70 · Hoje: <em>grátis no plano completo</em></p>
+  </div>
+</section>
+
+<!-- TROCAR-DEPOIMENTOS: a pergolados tem aqui os prints reais de clientes no WhatsApp. O Pomar ainda não tem nenhum; prova não se inventa.
+     Quando o Heitor mandar os prints, copiar a seção "9b. DEPOIMENTOS" da funis/pergolados-madeira/_geracao/corpo.html (marquee data-depo). -->
+
+<!-- ============ 11. PLANOS (17,90 / 27,90, iguais aos da pergolados; o "De" e o valor dos bônus seguem o padrão da pergolados) ============ -->
+<section class="grade-bg" id="planos">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag terra">⏱ Oferta termina hoje</span>
+      <h2>Escolha a opção <em>ideal pra você</em></h2>
+    </div>
+    <div class="planos-grid">
+      <div class="plano">
+        <div class="nome">Plano básico</div>
+        <div class="voce">Você recebe</div>
+        <ul class="checks">
+          <li>30 Frutíferas que Dão Fruto em Vaso</li>
+          <li>Ficha técnica, plantio com calendário e "E se…?"</li>
+          <li>PDF na hora, no celular</li>
+          <li class="nao">3 bônus não inclusos</li>
+        </ul>
+        <div class="de">De <s>R$ 29,90</s> por:</div>
+        <div class="valor"><small>R$</small> <span data-preco>17,90</span></div>
+        <div class="unico">pagamento único</div>
+        <a href="#planos" class="btn escuro ir-checkout" data-plano="basico">Quero somente o básico</a>
+      </div>
+
+      <div class="plano top">
+        <span class="fita">⚡ Mais vendido</span>
+        <div class="nome">Plano completo</div>
+        <span class="inclusos">Todos os bônus inclusos</span>
+        <div class="mock">
+          <img class="m1" src="img/carrossel/05-p1.webp" width="560" height="791" alt="" loading="lazy">
+          <img class="m2" src="img/carrossel/02-p1.webp" width="560" height="791" alt="" loading="lazy">
+          <img class="m3" src="img/carrossel/01-p1.webp" width="560" height="791" alt="Páginas do material e os 3 bônus" loading="lazy">
+          <div class="capinhas"><img src="img/bonus/bonus-1.webp" width="640" height="646" alt="" loading="lazy"><img src="img/bonus/bonus-2.webp" width="640" height="622" alt="" loading="lazy"><img src="img/bonus/bonus-3.webp" width="640" height="677" alt="" loading="lazy"></div>
+        </div>
+        <div class="voce">Você recebe</div>
+        <ul class="checks">
+          <li><b>30 Frutíferas que Dão Fruto em Vaso</b></li>
+          <li>Ficha técnica, plantio com calendário e "E se…?"</li>
+          <li class="bn"><span><b>Bônus 01</b> Pragas do Pomar no Vaso</span></li>
+          <li class="bn"><span><b>Bônus 02</b> Adubos Caseiros para Frutíferas</span></li>
+          <li class="bn"><span><b>Bônus 03</b> As Frutas São Suas</span></li>
+        </ul>
+        <div class="de">Valor total <s>R$ 89,60</s> · hoje</div>
+        <div class="valor"><small>R$</small> <span data-preco-completo>27,90</span></div>
+        <div class="unico">pagamento único</div>
+        <span class="econ">Você economiza R$ 61,70</span>
+        <a href="#planos" class="btn ir-checkout pulsa" data-plano="completo">Quero o plano completo</a>
+        <div class="selinhos">
+          <span><svg class="ico"><use href="#i-escudo"/></svg>7 dias de garantia</span>
+          <span><svg class="ico"><use href="#i-cadeado"/></svg>Compra segura</span>
+          <span><svg class="ico"><use href="#i-raio"/></svg>Acesso imediato</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. GARANTIA ============ -->
+<section class="creme-2">
+  <div class="wrap">
+    <div class="gar">
+      <div class="selo-g"><div><b>7</b><span>dias de<br>garantia</span></div></div>
+      <div>
+        <h2>Abriu e não gostou? <em>Devolvemos tudo.</em></h2>
+        <p>Você tem 7 dias pra olhar as 30 frutíferas com calma. Se não for pra você, é só pedir o reembolso dentro do prazo e o valor volta inteiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. FAQ (perguntas reais do estudo, seção 4 e 12; sem "quanto tempo leva", regra copy-aberta-sem-plantar-objecao) ============ -->
+<section class="faq grade-bg">
+  <div class="wrap estreito">
+    <div class="centro"><span class="tag">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <details><summary>Como eu recebo?</summary><p>Logo depois do pagamento, o acesso chega no seu e-mail. É um PDF: abre no celular, no computador ou dá pra imprimir.</p></details>
+    <details><summary>Qual a diferença entre os planos?</summary><p>Os dois têm as 30 frutíferas completas, com as 3 páginas de cada uma. O plano completo leva também os 3 bônus: pragas, adubos caseiros e como proteger as frutas de passarinho, morcego e sagui.</p></details>
+    <details><summary>Serve pra quem nunca plantou nada?</summary><p>Serve. É tudo visual, com foto e passo a passo, e cada ficha diz o nível da fruta. Dá pra começar pelas de nível fácil, como a jabuticaba, o limão, a amora e a acerola.</p></details>
+    <details><summary>Qual muda eu compro: de semente, enxertada ou híbrida?</summary><p>Cada ficha diz qual pedir no viveiro e com que tamanho. Na jabuticaba, por exemplo, é a enxertada ou a híbrida, com 60 cm ou mais.</p></details>
+    <details><summary>Vaso de quantos litros? Preciso trocar de vaso?</summary><p>Cada fruta vem com o vaso mínimo e o ideal, em litros. Quando a planta pede um vaso maior, a página 3 mostra o sinal e o melhor mês pra trocar.</p></details>
+    <details><summary>Qual adubo, quanto e de quanto em quanto? Serve pra todas?</summary><p>Cada fruta tem o calendário dela, mês a mês, com o adubo de cada época. Não é a mesma receita pra todas: o mirtilo, por exemplo, pede terra ácida.</p></details>
+    <details><summary>Em que mês eu podo?</summary><p>Está no calendário do ano de cada fruta. Na jabuticaba, a poda de limpeza é em junho.</p></details>
+    <details><summary>Dá pra ter em apartamento? Quantas horas de sol?</summary><p>Cada ficha tem o quadro "Onde colocar", com as horas de sol e se a fruta vai bem na varanda, na área ou no quintal.</p></details>
+    <details><summary>Precisa de dois pés pra dar fruto?</summary><p>Na maioria, não. Quando precisa, como no mirtilo, a ficha avisa: duas variedades juntas.</p></details>
+    <details><summary>E bichinho, cochonilha, formiga, ferrugem?</summary><p>A página 3 de cada fruta mostra os problemas mais comuns dela, com foto e o que fazer. No plano completo, o bônus Pragas do Pomar no Vaso aprofunda.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu o reembolso dentro do prazo, o valor volta inteiro.</p></details>
+  </div>
+</section>
+
+<!-- ============ 14. PREÇO NO FINAL ============ -->
+<section class="final">
+  <div class="wrap estreito">
+    <h2>Seu pé carregado começa com <em>a muda certa</em></h2>
+    <p class="sub">30 frutíferas que dão fruto em vaso, cada uma com a ficha técnica, o plantio com o calendário do ano e o "E se…?".</p>
+    <div class="preco">
+      <div class="de">De <s>R$ 29,90</s> por apenas</div>
+      <div class="valor"><small>R$</small> <span data-preco>17,90</span></div>
+      <div class="unico">pagamento único · acesso na hora</div>
+    </div>
+    <a href="#planos" class="btn ir-ancora pulsa">Quero as 30 frutíferas <svg class="ico"><use href="#i-seta"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><b>Pomar no Vaso · 30 Frutíferas que Dão Fruto em Vaso</b></div>
+  <div>Produto digital (PDF), entregue por e-mail.</div>
+  <div>As orientações de cultivo são gerais, pensadas para o Sudeste e o Sul. O resultado depende do clima, da muda e dos cuidados.</div>
+  <div>Uso pessoal. A revenda ou o compartilhamento dos arquivos não é autorizado.</div>
+  <div><a href="privacidade.html">Política de privacidade</a> · © 2026. Todos os direitos reservados.</div>
+</footer>
+
+
+<script>
+  // ============ DADOS: páginas dos carrosséis (img/carrossel/NN-pK.webp, saídas de _geracao/imagens.py) e as 30 por grupo (Para o Codex/frutas.json) ============
+  var FILA1 = [['01','Jabuticaba'],['02','Limão'],['05','Acerola'],['03','Amora'],['04','Pitanga'],['06','Mirtilo'],['07','Caju'],['09','Uva'],['23','Morango'],['14','Tangerina']];
+  var FILA2 = [['01','Jabuticaba'],['02','Limão'],['05','Acerola'],['23','Morango'],['06','Mirtilo']];
+  var LISTA = [
+    ['Do tronco e do quintal da vó', 7, ['Jabuticaba','Pitanga','Cereja do Rio Grande','Uvaia','Grumixama','Araçá','Cabeludinha']],
+    ['Cítricas', 3, ['Limão','Laranja kinkan','Tangerina (mexerica)']],
+    ['Frutinhas', 5, ['Amora','Mirtilo','Framboesa','Morango','Physalis']],
+    ['Tropicais', 10, ['Acerola','Caju','Goiaba','Carambola','Seriguela','Manga','Mamão','Fruta-do-conde (pinha)','Maracujá','Lichia']],
+    ['De clima ameno e parreira', 5, ['Figo','Uva','Romã','Pêssego','Nêspera']]
+  ];
+  document.getElementById('lista-30').innerHTML = LISTA.map(function (c) {
+    return '<details><summary>' + c[0] + ' <span class="qtd">' + c[1] + (c[1] > 1 ? ' frutas' : ' fruta') + '</span><i class="seta" aria-hidden="true"></i></summary><ul>' + c[2].map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul></details>';
+  }).join('');
+
+  // ============ CARROSSÉIS DA PRÉVIA: andam sozinhos e dá pra arrastar ============
+  (function () {
+    var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var NOME = { 1: 'Ficha técnica', 2: 'Mãos na terra', 3: 'E se...?' };
+    document.querySelectorAll('.marq').forEach(function (m) {
+      var tr = m.querySelector('.trilho'), dir = +m.dataset.dir;
+      var itens = m.dataset.fila === '1' ? FILA1.map(function (f) { return [f, 1]; })
+        : FILA2.reduce(function (a, f) { return a.concat([[f, 2], [f, 3]]); }, []);
+      var html = itens.map(function (it) {
+        var f = it[0], p = it[1];
+        return '<div class="card-pg"><img src="img/carrossel/' + f[0] + '-p' + p + '.webp" width="560" height="791" alt="' + NOME[p] + ' da fruta ' + f[1] + '" loading="lazy" draggable="false"></div>';
+      }).join('');
+      tr.innerHTML = html + html; // duas voltas: dá a ilusão de infinito
+      var x = 0, w = 0, arr = false, sx = 0, x0 = 0, ultimo = 0, visivel = true;
+      var vel = reduz ? 0 : 0.035; // px por ms
+      function medir() { w = tr.scrollWidth / 2; if (dir > 0 && x === 0) x = -w; }
+      function prende() { if (!w) return; while (x <= -w) x += w; while (x > 0) x -= w; }
+      function desenha() { tr.style.transform = 'translate3d(' + x + 'px,0,0)'; }
+      function passo(t) {
+        if (ultimo && !arr && visivel) { x += dir * vel * Math.min(t - ultimo, 50); prende(); desenha(); }
+        ultimo = t; requestAnimationFrame(passo);
+      }
+      tr.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', medir); });
+      window.addEventListener('resize', medir);
+      medir(); desenha(); requestAnimationFrame(passo);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }).observe(m);
+      m.addEventListener('pointerdown', function (e) { arr = true; sx = e.clientX; x0 = x; m.classList.add('arrastando'); try { m.setPointerCapture(e.pointerId); } catch (_) {} });
+      m.addEventListener('pointermove', function (e) { if (!arr) return; x = x0 + (e.clientX - sx); prende(); desenha(); });
+      var solta = function () { arr = false; m.classList.remove('arrastando'); };
+      m.addEventListener('pointerup', solta); m.addEventListener('pointercancel', solta);
+    });
+  })();
+
+  // ============ ANTES E DEPOIS (arrasta a barra) ============
+  (function () {
+    document.querySelectorAll('.ad').forEach(function (ad) {
+      var p = 50, arr = false;
+      function poe(v) { p = Math.max(0, Math.min(100, v)); ad.style.setProperty('--p', p + '%'); ad.setAttribute('aria-valuenow', Math.round(p)); }
+      function pelo(e) { var r = ad.getBoundingClientRect(); poe((e.clientX - r.left) / r.width * 100); }
+      ad.addEventListener('pointerdown', function (e) { arr = true; pelo(e); try { ad.setPointerCapture(e.pointerId); } catch (_) {} });
+      ad.addEventListener('pointermove', function (e) { if (arr) pelo(e); });
+      ad.addEventListener('pointerup', function () { arr = false; });
+      ad.addEventListener('pointercancel', function () { arr = false; });
+      ad.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { poe(p - 5); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { poe(p + 5); e.preventDefault(); }
+      });
+      if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        var io = new IntersectionObserver(function (e) {
+          if (!e[0].isIntersecting) return; io.disconnect();
+          var t0 = performance.now();
+          (function anima(t) {
+            var k = (t - t0) / 1600; if (arr || k > 1) { if (!arr) poe(50); return; }
+            poe(50 + Math.sin(k * Math.PI * 2) * 22); requestAnimationFrame(anima);
+          })(t0);
+        }, { threshold: .6 });
+        io.observe(ad);
+      }
+    });
+  })();
+
+</script>
+</body>
+</html>

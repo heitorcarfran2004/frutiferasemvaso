@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+*.log
+_prints/
+_*
+README.md
+.env*
+
+.vercel
+.env*
